@@ -14,7 +14,7 @@ Status key: ✅ done in code (not yet tested live) · 🙋 needs you · ⛔ bloc
 | U3 | **Smoke test** (list at bottom) | 🙋 |
 | U4 | Roll the Stripe secret key / PayPal client secret if a real one was ever saved in the old Payments form | 🙋 |
 | U5 | ~~Rotate DB password~~: checked, the `.env` that was committed only held a placeholder (`johndoe:randompassword@localhost`). Nothing to rotate | ✅ |
-| U6 | Supabase Auth → make sure **email confirmations are ON** (customers see orders matched by email) | 🙋 |
+| U6 | Supabase Auth → make sure **email confirmations are ON** (customers see orders matched by email) | ✅ confirmed on, 2026-12-07 |
 | U7 | Supabase Auth → make sure **MFA (TOTP) is enabled** (on by default on hosted projects) so the new 2FA works | 🙋 |
 | U8 | Send a schema dump: `supabase db dump --schema public -f schema-live.sql` (CLI isn't linked here). Unblocks S4, F9, F10 | 🙋 |
 | U9 | Delete stray/dead files. My delete was blocked by the permission guard: `app/account/.page.tsx.swp`, `app/indoorme/products/add/.page.tsx.swp`, `app/indoorme/settings/.page.tsx.swp`, `app/indoorme/products/page.tsx.backup`, `app/indoorme/orders/create/page1.tsx`, `app/indoorme/products/add/page2.tsx`, `app/checkout/page1.tsx`, `components/account/OrdersTab1.tsx`, `components/ui/use-toast copy.tsx`, `app/indoorme/components/sidebar.tsx`, `lib/auth.ts` (unused; hardcoded JWT secret) | 🙋 |
@@ -45,7 +45,7 @@ Status key: ✅ done in code (not yet tested live) · 🙋 needs you · ⛔ bloc
 | F7 | Order delete via server: blocks paid orders, restocks unshipped items once (`stock_restored`) | ✅ (migration 0009) |
 | F8 | Venmo/Zelle configurable in Payment settings | ✅ (done by another session: `lib/payments.ts`) |
 | F9 | Collections wired two ways (`products.collection_id` vs join table) | ⛔ needs U8 to see which is live |
-| F10 | Review moderation | ⛔ needs U8 (reviews table shape unknown) |
+| F10 | Product reviews rebuilt on a new `reviews` table: verified buyers (signed-in or emailed link), approve before publishing, photos, store replies, stars on cards, request emails 7 days after fulfilment. Admin at /indoorme/reviews. Branch `reviews` | ✅ tested on a local Supabase, not live (see "Reviews rollout") |
 | F11 | Contact-form inbox at /indoorme/messages (read/archive/reply) + "New Message" notifications | ✅ (migration 0006) |
 | F12 | Abandoned carts at /indoorme/abandoned-carts (expired Stripe checkouts, email/dismiss) | ✅ (migration 0007, needs U2) |
 | F13 | Activity log at /indoorme/activity (DB triggers record who changed what) | ✅ (migration 0008) |
@@ -54,7 +54,23 @@ Status key: ✅ done in code (not yet tested live) · 🙋 needs you · ⛔ bloc
 | F17 | Table mismatches fixed: reviews form now uses `product_reviews` (matched by customer email, not the missing `reviews`/`user_id`); collection counts/delete use `products.collection_id` (the live relation) instead of the missing `collection_products`; `discount_products` recreated (migration 0010 `20261013000000`); dead `app/components/product/ProductReviews.tsx` removed | ✅ (0010 needs applying) |
 | F15 | Fulfilment overwrote the customer's chosen shipping option; now kept, and fulfilment is logged in order history | ✅ |
 
+## Reviews rollout (in this order)
+
+| # | Step | Status |
+|---|------|--------|
+| R0 | **Urgent, independent of reviews:** apply `20261206000000_order_items_product_id.sql`. The live `order_items` table has no `product_id` or `options` column (checked 2026-12-07), so Stripe orders save without line items and stock isn't reduced. Orders placed before this have no items and can't be reviewed; check them against Stripe | ✅ applied 2026-12-07; test order TEST-REVIEWS-655340 saved its item and moved stock. Real card checkout still to be confirmed on the next purchase |
+| R1 | Check for old reviews worth keeping: `select status, count(*) from product_reviews group by status;` | 🙋 |
+| R2 | Supabase Auth → **email confirmations ON** (same as U6), or someone could sign up with a buyer's email and review as them | ✅ confirmed on, 2026-12-07 |
+| R3 | Apply `20261207000000_reviews.sql` **before** merging | ✅ applied 2026-12-07 |
+| R4 | Vercel env: add `REVIEW_LINK_SECRET` and `CRON_SECRET` (each `openssl rand -hex 32`); check `NEXT_PUBLIC_SITE_URL` is the live address and `FROM_EMAIL` is on a Resend-verified domain | 🙋 |
+| R5 | Merge, then turn reviews on in Settings and send yourself one request from a test order (order page → ⋯ → Send review request) | 🙋 |
+| R6 | After deploy, apply `20261207000001_lock_legacy_product_reviews.sql` | 🙋 |
+
 ## Known limits / not built (decide if wanted)
+
+- Buying a bundle lets you review the bundle, not the candles inside it.
+- Checkout doesn't pass the signed-in email to Stripe, so a buyer who types a different email reviews through the emailed link.
+- Pending review photos have unguessable but public URLs; deleting a whole product leaves its review photos in storage.
 
 - Role permission toggles (Roles tab) aren't enforced anywhere; access is by role name only (Owner/Admin = all, Manager = all but Settings/Finance, anything else = no admin).
 - Team changes go through the service client, so the activity log records them as "system", not the admin who made them.

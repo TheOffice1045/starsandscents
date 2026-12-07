@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 // Titles double as icon keys on the admin Notifications page (iconMap there).
-export type AdminNotificationTitle = 'New Order' | 'New Customer' | 'Coupon Used' | 'Order Refunded' | 'Order Cancelled' | 'New Message';
+export type AdminNotificationTitle = 'New Order' | 'New Customer' | 'Coupon Used' | 'Order Refunded' | 'Order Cancelled' | 'New Message' | 'New Review';
 
 /**
  * Write one notification per active store admin. Needs a service-role client:

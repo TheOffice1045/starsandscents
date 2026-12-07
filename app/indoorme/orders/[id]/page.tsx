@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { DEFAULT_STORE_NAME } from '@/config/site';
-import { ArrowLeft, MoreHorizontal, Loader2, CheckCircle, Truck, CreditCard, FileText, MapPin, Mail, Phone, User, Calendar, Package, DollarSign, ExternalLink, Copy } from "lucide-react";
+import { ArrowLeft, MoreHorizontal, Loader2, CheckCircle, Truck, CreditCard, FileText, MapPin, Mail, Phone, User, Calendar, Package, DollarSign, ExternalLink, Copy, Star } from "lucide-react";
 import Link from "next/link";
 import { Checkbox } from "@/components/ui/checkbox";
 import Image from "next/image";
@@ -277,6 +277,16 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
   }, [supabase, id]);
   
   // Function to handle printing invoice
+  const handleReviewRequest = async () => {
+    const response = await fetch(`/api/admin/orders/${id}/review-request`, { method: 'POST' }).catch(() => null);
+    if (response?.ok) {
+      toast.success('Review request sent');
+      return;
+    }
+    const result = await response?.json().catch(() => null);
+    toast.error(result?.error || 'Could not send the review request');
+  };
+
   const handlePrintInvoice = async () => {
     if (!order) return;
     
@@ -646,6 +656,13 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
                     Edit Order
                   </DropdownMenuItem>
                   )}
+                  <DropdownMenuItem
+                    disabled={order.fulfillment_status !== 'fulfilled'}
+                    onSelect={handleReviewRequest}
+                  >
+                    <Star className="mr-2 h-4 w-4" />
+                    Send review request
+                  </DropdownMenuItem>
                   <DropdownMenuItem disabled={!refundable} onSelect={openRefundDialog}>
                     <DollarSign className="mr-2 h-4 w-4" />
                     Refund

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+import { Star } from "lucide-react";
 
 interface StarRatingProps {
   value: number;
@@ -9,66 +10,56 @@ interface StarRatingProps {
   size?: "small" | "medium" | "large";
 }
 
-export function StarRating({ 
-  value, 
-  onChange, 
-  readOnly = false,
-  size = "medium" 
-}: StarRatingProps) {
-  const [hoverRating, setHoverRating] = useState(0);
-  
-  const sizeClass = {
-    small: "w-4 h-4",
-    medium: "w-5 h-5",
-    large: "w-6 h-6"
-  }[size];
-  
-  const handleClick = (rating: number) => {
-    if (!readOnly && onChange) {
-      onChange(rating);
-    }
-  };
-  
-  const handleMouseEnter = (rating: number) => {
-    if (!readOnly) {
-      setHoverRating(rating);
-    }
-  };
-  
-  const handleMouseLeave = () => {
-    if (!readOnly) {
-      setHoverRating(0);
-    }
-  };
-  
-  return (
-    <div className="flex">
-      {[1, 2, 3, 4, 5].map((rating) => (
+const SIZES = { small: "h-4 w-4", medium: "h-5 w-5", large: "h-7 w-7" };
+
+export function StarRating({ value, onChange, readOnly = false, size = "medium" }: StarRatingProps) {
+  const [hover, setHover] = useState(0);
+  const group = useId();
+  const sizeClass = SIZES[size];
+
+  const star = (filled: boolean) => (
+    <Star
+      aria-hidden="true"
+      className={`${sizeClass} shrink-0 ${filled ? "fill-yellow-400 text-yellow-400" : "fill-gray-200 text-gray-200"}`}
+    />
+  );
+
+  if (readOnly || !onChange) {
+    // Two rows of stars, the filled one clipped, so 4.5 shows as four and a half.
+    return (
+      <span className="relative inline-flex" role="img" aria-label={`${Number(value.toFixed(1))} out of 5 stars`}>
+        <span className="flex">{[1, 2, 3, 4, 5].map((n) => <span key={n}>{star(false)}</span>)}</span>
         <span
-          key={rating}
-          onClick={() => handleClick(rating)}
-          onMouseEnter={() => handleMouseEnter(rating)}
-          onMouseLeave={handleMouseLeave}
-          className={`cursor-${readOnly ? 'default' : 'pointer'} mr-1`}
+          className="absolute inset-y-0 left-0 flex overflow-hidden"
+          style={{ width: `${(Math.max(0, Math.min(5, value)) / 5) * 100}%` }}
         >
-          <svg
-            className={`${sizeClass} ${
-              (hoverRating || value) >= rating
-                ? "text-yellow-400"
-                : "text-gray-300"
-            }`}
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              fillRule="evenodd"
-              d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"
-              clipRule="evenodd"
-            />
-          </svg>
+          {[1, 2, 3, 4, 5].map((n) => <span key={n} className="shrink-0">{star(true)}</span>)}
         </span>
+      </span>
+    );
+  }
+
+  // Native radio buttons, so arrow keys and screen readers work.
+  return (
+    <span className="inline-flex" role="radiogroup" aria-label="Star rating" onMouseLeave={() => setHover(0)}>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <label
+          key={n}
+          onMouseEnter={() => setHover(n)}
+          className="cursor-pointer rounded px-0.5 focus-within:ring-2 focus-within:ring-[#4A332F]"
+        >
+          <input
+            type="radio"
+            name={group}
+            value={n}
+            checked={value === n}
+            onChange={() => onChange(n)}
+            className="sr-only"
+          />
+          <span className="sr-only">{n === 1 ? "1 star" : `${n} stars`}</span>
+          {star(n <= (hover || value))}
+        </label>
       ))}
-    </div>
+    </span>
   );
 }

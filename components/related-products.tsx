@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { createBrowserClient } from '@supabase/ssr';
 import { ProductCard } from "@/components/product/ProductCard";
+import { useRatingStats } from "@/lib/hooks/useRatingStats";
 import { useWishlistStore } from "@/lib/store/wishlist";
 
 interface RelatedProductsProps {
@@ -13,6 +14,7 @@ interface RelatedProductsProps {
 export function RelatedProducts({ currentProductId, collectionId }: RelatedProductsProps) {
   const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const ratings = useRatingStats(relatedProducts.map((p) => p.id));
   const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
   
   // Get wishlist functionality
@@ -110,6 +112,7 @@ export function RelatedProducts({ currentProductId, collectionId }: RelatedProdu
         <ProductCard 
           key={product.id} 
           product={product} 
+          rating={ratings[product.id]}
           isInWishlist={isInWishlist(product.id)}
           onWishlistToggle={() => {
             if (isInWishlist(product.id)) {
