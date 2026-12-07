@@ -58,7 +58,7 @@ Status key: ✅ done in code (not yet tested live) · 🙋 needs you · ⛔ bloc
 
 | # | Step | Status |
 |---|------|--------|
-| R0 | **Urgent, independent of reviews:** apply `20261206000000_order_items_product_id.sql`. The live `order_items` table has no `product_id` or `options` column (checked 2026-12-07), so Stripe orders save without line items and stock isn't reduced. Orders placed before this have no items and can't be reviewed; check them against Stripe | ✅ applied 2026-12-07; still place a test order to confirm items save |
+| R0 | **Urgent, independent of reviews:** apply `20261206000000_order_items_product_id.sql`. The live `order_items` table has no `product_id` or `options` column (checked 2026-12-07), so Stripe orders save without line items and stock isn't reduced. Orders placed before this have no items and can't be reviewed; check them against Stripe | ✅ applied 2026-12-07; test order TEST-REVIEWS-655340 saved its item and moved stock. Real card checkout still to be confirmed on the next purchase |
 | R1 | Check for old reviews worth keeping: `select status, count(*) from product_reviews group by status;` | 🙋 |
 | R2 | Supabase Auth → **email confirmations ON** (same as U6), or someone could sign up with a buyer's email and review as them | ✅ confirmed on, 2026-12-07 |
 | R3 | Apply `20261207000000_reviews.sql` **before** merging | ✅ applied 2026-12-07 |
