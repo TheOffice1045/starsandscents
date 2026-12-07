@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { createBrowserClient } from '@supabase/ssr';
 import Link from "next/link";
 import { ProductCard } from "@/components/product/ProductCard";
+import { useRatingStats } from "@/lib/hooks/useRatingStats";
 import { ProductSorting } from "@/components/shop/ProductSorting";
 import { ChevronDown, ChevronUp, Filter } from "lucide-react";
 
@@ -25,6 +26,7 @@ export default function ShopPage() {
   const [products, setProducts] = useState<any[]>([]);
   const [collections, setCollections] = useState<Collection[]>([]);
   const [loading, setLoading] = useState(true);
+  const ratings = useRatingStats(products.map((p) => p.id));
   const [sortBy, setSortBy] = useState("default");
   const [showFilters, setShowFilters] = useState(true);
   const [expandedFilters, setExpandedFilters] = useState({
@@ -377,7 +379,7 @@ export default function ShopPage() {
             ) : products.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard key={product.id} product={product} rating={ratings[product.id]} />
                 ))}
               </div>
             ) : (

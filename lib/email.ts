@@ -336,6 +336,43 @@ export const createContactFormEmail = (
   `
 });
 
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+// Review request email template. Names and titles are escaped: they are typed by
+// customers and admins.
+export const createReviewRequestEmail = (
+  customerEmail: string,
+  customerName: string,
+  productTitles: string[],
+  reviewUrl: string,
+  unsubscribeUrl: string,
+  storeName: string = DEFAULT_STORE_NAME
+): EmailTemplate => ({
+  to: [customerEmail],
+  subject: `How is your ${storeName} order?`,
+  html: `
+    <!DOCTYPE html>
+    <html>
+    <head><meta charset="utf-8"><title>Leave a review</title></head>
+    <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+      <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+        <h2 style="color: #4A332F;">How are you enjoying it?</h2>
+        <p>Hi ${escapeHtml(customerName.trim().split(/\s+/)[0] || 'there')},</p>
+        <p>We'd love to hear what you think of:</p>
+        <ul>${productTitles.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+        <p style="margin: 28px 0;">
+          <a href="${escapeHtml(reviewUrl)}" style="background: #4A332F; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 4px;">Write a review</a>
+        </p>
+        <p style="font-size: 13px; color: #777;">This private link is just for you and works for 90 days.</p>
+        <p>Thank you,<br>${escapeHtml(storeName)}</p>
+        <p style="font-size: 12px; color: #999;"><a href="${escapeHtml(unsubscribeUrl)}" style="color: #999;">Don't send me review requests</a></p>
+      </div>
+    </body>
+    </html>
+  `
+});
+
 // Email service functions
 export class EmailService {
   static async sendEmail(template: EmailTemplate): Promise<{ success: boolean; id?: string; error?: string }> {
@@ -392,6 +429,17 @@ export class EmailService {
   ) {
     const template = createShippingConfirmationEmail(customerEmail, customerName, orderNumber, trackingNumber, carrier, storeName);
     return this.sendEmail(template);
+  }
+
+  static async sendReviewRequest(
+    customerEmail: string,
+    customerName: string,
+    productTitles: string[],
+    reviewUrl: string,
+    unsubscribeUrl: string,
+    storeName?: string
+  ) {
+    return this.sendEmail(createReviewRequestEmail(customerEmail, customerName, productTitles, reviewUrl, unsubscribeUrl, storeName));
   }
 
   static async sendContactForm(name: string, email: string, subject: string, message: string, storeName?: string) {

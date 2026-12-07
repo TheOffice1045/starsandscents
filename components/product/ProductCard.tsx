@@ -13,14 +13,17 @@ import { toast } from "sonner";
 import { ProductImage } from "../ui/product-image";
 import type { CartItem } from '@/lib/types/cart';
 import type { WishlistItem } from '@/lib/types/wishlist';
+import { StarRating } from "@/app/components/ui/star-rating";
+import type { RatingStat } from "@/lib/hooks/useRatingStats";
 
 export interface ProductCardProps {
   product: Product;
   isInWishlist?: boolean;
   onWishlistToggle?: () => void;
+  rating?: RatingStat;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, rating }: ProductCardProps) {
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
   const addToWishlist = useWishlistStore((state) => state.addItem);
@@ -123,6 +126,12 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <h3 className="font-medium mb-1">{productName}</h3>
+      {rating && (
+        <div className="flex items-center gap-1 mb-1">
+          <StarRating value={rating.average} readOnly size="small" />
+          <span className="text-xs text-gray-500">({rating.count})</span>
+        </div>
+      )}
       <div className="flex items-center gap-2">
         <span className="text-[#4A332F]">${productPrice.toFixed(2)}</span>
         {(product.oldPrice || product.compare_at_price) && (

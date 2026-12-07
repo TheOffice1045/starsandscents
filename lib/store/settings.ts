@@ -56,7 +56,6 @@ interface SettingsState {
   updateSettings: (newSettings: Partial<SettingsState['settings']>) => void;
   setLoading: (isLoading: boolean) => void;
   setError: (error: string | null) => void;
-  fetchReviewSettings: () => Promise<void>;
   fetchStoreSettings: () => Promise<void>;
 }
 
@@ -89,21 +88,6 @@ const createSettingsStore: StateCreator<SettingsState> = (set) => ({
     })),
   setLoading: (isLoading) => set({ isLoading }),
   setError: (error) => set({ error }),
-  fetchReviewSettings: async () => {
-    try {
-      const response = await fetch('/api/admin/settings/reviews');
-      if (!response.ok) throw new Error('Failed to fetch review settings');
-      const data = await response.json();
-      set((state) => ({
-        settings: {
-          ...state.settings,
-          ...data
-        }
-      }));
-    } catch (error) {
-      console.error('Error fetching review settings:', error);
-    }
-  },
   fetchStoreSettings: async () => {
     try {
       const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);

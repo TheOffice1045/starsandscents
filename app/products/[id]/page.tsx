@@ -14,7 +14,8 @@ import { RelatedProducts } from "@/components/related-products";
 import { ProductDetailSkeleton } from "@/components/product/ProductDetailSkeleton";
 import { useWishlistStore } from "@/lib/store/wishlist";
 import { ProductReviews } from "@/components/product/ProductReviews";
-import { useSettingsStore } from "@/lib/store/settings";
+import { StarRating } from "@/app/components/ui/star-rating";
+import { useRatingStats } from "@/lib/hooks/useRatingStats";
 
 export default function ProductPage({ params }: { params: { id: string } }) {
   // Directly access the id from params
@@ -26,8 +27,8 @@ export default function ProductPage({ params }: { params: { id: string } }) {
   const addItem = useCartStore((state) => state.addItem);
   const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
   
-  // Get settings to check if reviews are enabled
-  const { settings, updateSettings } = useSettingsStore();
+  const rating = useRatingStats([productId])[productId];
+  const [tab, setTab] = useState("description");
   
   // Add state for store settings from database
   const [storeSettings, setStoreSettings] = useState<{
@@ -268,6 +269,20 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         {/* Product Details - keep the rest of the details section unchanged */}
         <div className="space-y-6">
           <h1 className="text-3xl font-bold">{product.title}</h1>
+
+          {rating && (
+            <button
+              type="button"
+              className="flex items-center gap-2 text-sm text-gray-600 hover:underline"
+              onClick={() => {
+                setTab("reviews");
+                document.getElementById("product-tabs")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              <StarRating value={rating.average} readOnly />
+              {rating.average.toFixed(1)} ({rating.count} {rating.count === 1 ? "review" : "reviews"})
+            </button>
+          )}
           
           <div className="flex items-center gap-4">
             <span className="text-2xl font-medium">${product.price.toFixed(2)}</span>
@@ -375,8 +390,8 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       
       <div className="container mx-auto py-12">
         {/* Product Tabs */}
-        <div className="mt-16">
-          <Tabs defaultValue="description">
+        <div id="product-tabs" className="mt-16 scroll-mt-24">
+          <Tabs value={tab} onValueChange={setTab}>
             <TabsList className="border-b w-full justify-start">
               <TabsTrigger value="description">Description</TabsTrigger>
               <TabsTrigger value="shipping">Shipping & Returns</TabsTrigger>
@@ -404,9 +419,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </TabsContent>
             {storeSettings.reviewsEnabled && (
               <TabsContent value="reviews" className="py-6">
-                <ProductReviews 
-                  productId={product.id}
-                />
+                <ProductReviews productId={product.id} rating={rating} />
               </TabsContent>
             )}
           </Tabs>

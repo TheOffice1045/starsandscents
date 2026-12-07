@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
+import { useRatingStats } from "@/lib/hooks/useRatingStats";
 import { useState, useEffect } from "react";
 import { createBrowserClient } from '@supabase/ssr';
 import { useSiteConfig } from "@/hooks/useSiteConfig";
@@ -29,6 +30,7 @@ export default function HomeClient({ hero, headings, feature, featured, featured
   const [newArrivals, setNewArrivals] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingNewArrivals, setLoadingNewArrivals] = useState(true);
+  const ratings = useRatingStats([...bestSellers, ...newArrivals].map((p) => p.id));
   const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
   const siteConfig = useSiteConfig();
 
@@ -186,6 +188,7 @@ export default function HomeClient({ hero, headings, feature, featured, featured
               <ProductCard 
                 key={product.id} 
                 product={product}
+                rating={ratings[product.id]}
               />
             ))}
           </div>
@@ -274,6 +277,7 @@ export default function HomeClient({ hero, headings, feature, featured, featured
               <div key={product.id} className="min-w-[300px]">
                 <ProductCard 
                   product={product}
+                  rating={ratings[product.id]}
                 />
               </div>
             ))}
