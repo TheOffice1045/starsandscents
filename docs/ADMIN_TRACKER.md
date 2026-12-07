@@ -14,7 +14,7 @@ Status key: ✅ done in code (not yet tested live) · 🙋 needs you · ⛔ bloc
 | U3 | **Smoke test** (list at bottom) | 🙋 |
 | U4 | Roll the Stripe secret key / PayPal client secret if a real one was ever saved in the old Payments form | 🙋 |
 | U5 | ~~Rotate DB password~~: checked, the `.env` that was committed only held a placeholder (`johndoe:randompassword@localhost`). Nothing to rotate | ✅ |
-| U6 | Supabase Auth → make sure **email confirmations are ON** (customers see orders matched by email) | 🙋 |
+| U6 | Supabase Auth → make sure **email confirmations are ON** (customers see orders matched by email) | ✅ confirmed on, 2026-12-07 |
 | U7 | Supabase Auth → make sure **MFA (TOTP) is enabled** (on by default on hosted projects) so the new 2FA works | 🙋 |
 | U8 | Send a schema dump: `supabase db dump --schema public -f schema-live.sql` (CLI isn't linked here). Unblocks S4, F9, F10 | 🙋 |
 | U9 | Delete stray/dead files. My delete was blocked by the permission guard: `app/account/.page.tsx.swp`, `app/indoorme/products/add/.page.tsx.swp`, `app/indoorme/settings/.page.tsx.swp`, `app/indoorme/products/page.tsx.backup`, `app/indoorme/orders/create/page1.tsx`, `app/indoorme/products/add/page2.tsx`, `app/checkout/page1.tsx`, `components/account/OrdersTab1.tsx`, `components/ui/use-toast copy.tsx`, `app/indoorme/components/sidebar.tsx`, `lib/auth.ts` (unused; hardcoded JWT secret) | 🙋 |
@@ -60,7 +60,7 @@ Status key: ✅ done in code (not yet tested live) · 🙋 needs you · ⛔ bloc
 |---|------|--------|
 | R0 | **Urgent, independent of reviews:** apply `20261206000000_order_items_product_id.sql`. The live `order_items` table has no `product_id` or `options` column (checked 2026-12-07), so Stripe orders save without line items and stock isn't reduced. Orders placed before this have no items and can't be reviewed; check them against Stripe | ✅ applied 2026-12-07; still place a test order to confirm items save |
 | R1 | Check for old reviews worth keeping: `select status, count(*) from product_reviews group by status;` | 🙋 |
-| R2 | Supabase Auth → **email confirmations ON** (same as U6), or someone could sign up with a buyer's email and review as them | 🙋 |
+| R2 | Supabase Auth → **email confirmations ON** (same as U6), or someone could sign up with a buyer's email and review as them | ✅ confirmed on, 2026-12-07 |
 | R3 | Apply `20261207000000_reviews.sql` **before** merging | ✅ applied 2026-12-07 |
 | R4 | Vercel env: add `REVIEW_LINK_SECRET` and `CRON_SECRET` (each `openssl rand -hex 32`); check `NEXT_PUBLIC_SITE_URL` is the live address and `FROM_EMAIL` is on a Resend-verified domain | 🙋 |
 | R5 | Merge, then turn reviews on in Settings and send yourself one request from a test order (order page → ⋯ → Send review request) | 🙋 |
