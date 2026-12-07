@@ -58,10 +58,10 @@ Status key: ✅ done in code (not yet tested live) · 🙋 needs you · ⛔ bloc
 
 | # | Step | Status |
 |---|------|--------|
-| R0 | **Urgent, independent of reviews:** apply `20261206000000_order_items_product_id.sql`. The live `order_items` table has no `product_id` or `options` column (checked 2026-12-07), so Stripe orders save without line items and stock isn't reduced. Orders placed before this have no items and can't be reviewed; check them against Stripe | 🙋 |
+| R0 | **Urgent, independent of reviews:** apply `20261206000000_order_items_product_id.sql`. The live `order_items` table has no `product_id` or `options` column (checked 2026-12-07), so Stripe orders save without line items and stock isn't reduced. Orders placed before this have no items and can't be reviewed; check them against Stripe | ✅ applied 2026-12-07; still place a test order to confirm items save |
 | R1 | Check for old reviews worth keeping: `select status, count(*) from product_reviews group by status;` | 🙋 |
 | R2 | Supabase Auth → **email confirmations ON** (same as U6), or someone could sign up with a buyer's email and review as them | 🙋 |
-| R3 | Apply `20261207000000_reviews.sql` **before** merging | 🙋 |
+| R3 | Apply `20261207000000_reviews.sql` **before** merging | ✅ applied 2026-12-07 |
 | R4 | Vercel env: add `REVIEW_LINK_SECRET` and `CRON_SECRET` (each `openssl rand -hex 32`); check `NEXT_PUBLIC_SITE_URL` is the live address and `FROM_EMAIL` is on a Resend-verified domain | 🙋 |
 | R5 | Merge, then turn reviews on in Settings and send yourself one request from a test order (order page → ⋯ → Send review request) | 🙋 |
 | R6 | After deploy, apply `20261207000001_lock_legacy_product_reviews.sql` | 🙋 |
