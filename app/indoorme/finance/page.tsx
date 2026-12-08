@@ -518,7 +518,7 @@ export default function FinancePage() {
             <CardContent className="p-0">
               <div className="overflow-x-auto w-full">
                 {paginatedTransactions.length > 0 ? (
-                  <table className="w-full" style={{ border: '1px solid #e5e5e5', borderRadius: '12px', overflow: 'hidden' }}>
+                  <table className="w-full" style={{ border: '1px solid #e5e5e5', borderRadius: 'var(--radius)', overflow: 'hidden' }}>
                     <thead>
                       <tr className="border-b" style={{ background: '#f5f5f5', color: '#0a0a0a' }}>
                         <th className="px-6 py-3 text-left align-middle text-sm font-medium whitespace-nowrap" style={{ color: '#0a0a0a' }}>
@@ -719,7 +719,7 @@ export default function FinancePage() {
                 <AdminButton
                   variant="outline"
                   size="sm"
-                  className="h-9 px-4 py-2 rounded-md"
+                  className="h-9 px-4 py-2 rounded-button"
                   onClick={() => setCurrentPage(page => Math.max(1, page - 1))}
                   disabled={currentPage === 1}
                 >
@@ -728,7 +728,7 @@ export default function FinancePage() {
                 <AdminButton
                   variant="outline"
                   size="sm"
-                  className="h-9 px-4 py-2 rounded-md"
+                  className="h-9 px-4 py-2 rounded-button"
                   onClick={() => setCurrentPage(page => Math.min(totalPages, page + 1))}
                   disabled={currentPage === totalPages}
                 >

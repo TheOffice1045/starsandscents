@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 // Shared look for the sign in, sign up and password pages.
 
 export const authFieldClass =
-  'h-12 rounded-none border-[#E7DCD2] bg-white px-4 text-base focus-visible:ring-1 focus-visible:ring-[#4A332F] focus-visible:ring-offset-0 focus-visible:border-[#4A332F]';
+  'h-12 border-[#E7DCD2] bg-white px-4 text-base focus-visible:ring-1 focus-visible:ring-[#4A332F] focus-visible:ring-offset-0 focus-visible:border-[#4A332F]';
 
 export const authLabelClass = 'text-xs font-medium uppercase tracking-[0.15em] text-[#4A332F]';
 
@@ -48,7 +48,7 @@ export function AuthLayout({
 }) {
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[#FBF7F3] px-4 py-16">
-      <div className="w-full max-w-md border border-[#EFE6DE] bg-white px-6 py-10 shadow-[0_24px_60px_-28px_rgba(74,51,47,0.35)] sm:px-10 sm:py-12">
+      <div className="w-full max-w-md rounded-2xl border border-[#EFE6DE] bg-white px-6 py-10 shadow-[0_24px_60px_-28px_rgba(74,51,47,0.35)] sm:px-10 sm:py-12">
         <div className="text-center">
           <p className="mb-3 text-xs uppercase tracking-[0.3em] text-[#4A332F]/70">{eyebrow}</p>
           <h1 className="text-3xl font-light tracking-wide text-[#2B1D1A] sm:text-4xl">{title}</h1>

@@ -772,7 +772,7 @@ export default function ProductsPage() {
                   <AdminButton
                     variant="outline"
                     size="sm"
-                    className="h-9 px-4 py-2 rounded-md font-normal"
+                    className="h-9 px-4 py-2 rounded-button font-normal"
                   >
                     Price Range
                   </AdminButton>
@@ -1310,7 +1310,7 @@ export default function ProductsPage() {
             <AdminButton
               variant="outline"
               size="sm"
-              className="h-9 px-4 py-2 rounded-md"
+              className="h-9 px-4 py-2 rounded-button"
               onClick={() => setCurrentPage(page => Math.max(1, page - 1))}
               disabled={currentPage === 1}
             >
@@ -1319,7 +1319,7 @@ export default function ProductsPage() {
             <AdminButton
               variant="outline"
               size="sm"
-              className="h-9 px-4 py-2 rounded-md"
+              className="h-9 px-4 py-2 rounded-button"
               onClick={() => setCurrentPage(page => Math.min(Math.ceil(totalProducts / pageSize), page + 1))}
               disabled={currentPage === Math.ceil(totalProducts / pageSize)}
             >

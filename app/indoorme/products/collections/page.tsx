@@ -440,7 +440,7 @@ export default function CollectionsPage() {
                   items={collectionOrder}
                   strategy={verticalListSortingStrategy}
                 >
-                  <table className="w-full" style={{ border: '1px solid #e5e5e5', borderRadius: '12px', overflow: 'hidden' }}>
+                  <table className="w-full" style={{ border: '1px solid #e5e5e5', borderRadius: 'var(--radius)', overflow: 'hidden' }}>
                     <thead>
                       <tr className="border-b" style={{ background: '#f5f5f5', color: '#0a0a0a' }}>
                         <th className="pl-2 pr-0 w-6"></th>

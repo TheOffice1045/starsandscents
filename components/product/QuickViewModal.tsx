@@ -43,7 +43,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
         <div className="grid grid-cols-2">
           {/* Product Images */}
           <div className="p-6">
-            <div className="relative aspect-square bg-gray-100 mb-4">
+            <div className="relative aspect-square overflow-hidden rounded-lg bg-gray-100 mb-4">
               <Image
                 src={product.image || ''}
                 alt={product.name || ''}
@@ -54,7 +54,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[1, 2, 3].map((num) => (
-                <div key={num} className="relative aspect-square bg-gray-100">
+                <div key={num} className="relative aspect-square overflow-hidden rounded-lg bg-gray-100">
                   <Image
                     src={product.image || ''}
                     alt={`${product.name || ''} view ${num}`}
@@ -81,7 +81,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`px-4 py-2 border ${
+                    className={`rounded-button px-4 py-2 border ${
                       selectedSize === size
                         ? "border-[#4A332F] text-[#4A332F]"
                         : "border-gray-200 text-gray-500"

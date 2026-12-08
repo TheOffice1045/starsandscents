@@ -64,11 +64,11 @@ export default function Footer() {
               <input 
                 type="email" 
                 placeholder="Your email" 
-                className="px-4 py-2 border border-gray-300 rounded-l-md w-full focus:outline-none focus:ring-1 focus:ring-[#4A332F]"
+                className="px-4 py-2 border border-gray-300 rounded-l-button w-full focus:outline-none focus:ring-1 focus:ring-[#4A332F]"
               />
               <button 
                 type="submit" 
-                className="bg-[#4A332F] text-white px-4 py-2 rounded-r-md hover:bg-[#3A231F] transition-colors"
+                className="bg-[#4A332F] text-white px-4 py-2 rounded-r-button hover:bg-[#3A231F] transition-colors"
               >
                 Subscribe
               </button>

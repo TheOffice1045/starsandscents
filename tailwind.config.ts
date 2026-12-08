@@ -63,9 +63,15 @@ const config: Config = {
         },
       },
       borderRadius: {
+        checkbox: "calc(var(--radius) * 0.3)",
+        sm: "calc(var(--radius) * 0.5)",
+        DEFAULT: "calc(var(--radius) * 0.625)",
+        md: "calc(var(--radius) * 0.75)",
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        xl: "calc(var(--radius) * 1.25)",
+        "2xl": "calc(var(--radius) * 1.5)",
+        "3xl": "calc(var(--radius) * 2)",
+        button: "var(--radius-button)",
       },
       keyframes: {
         "accordion-down": {

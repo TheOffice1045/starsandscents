@@ -80,7 +80,7 @@ export function ProductCard({ product, rating }: ProductCardProps) {
 
   return (
     <div className="group relative cursor-pointer" onClick={handleProductClick}>
-      <div className="relative aspect-square bg-gray-100 mb-4">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-gray-100 mb-4">
         {imageUrl ? (
           <Image
             src={imageUrl}

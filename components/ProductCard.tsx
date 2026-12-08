@@ -36,7 +36,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link href={`/products/${product.id}`} className="group">
-      <div className="relative aspect-square bg-gray-50 mb-4">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-gray-50 mb-4">
         <Image
           src={product.image}
           alt={product.name}
@@ -44,7 +44,7 @@ export function ProductCard({ product }: ProductCardProps) {
           className="object-cover"
         />
         {product.isNew && (
-          <span className="absolute top-2 right-2 bg-white px-2 py-1 text-xs font-medium">
+          <span className="absolute top-2 right-2 rounded-full bg-white px-2 py-1 text-xs font-medium">
             New
           </span>
         )}

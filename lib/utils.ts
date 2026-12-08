@@ -1,5 +1,11 @@
 import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+// Register the custom radius names from tailwind.config.ts so that
+// e.g. `rounded-full` passed to a Button replaces `rounded-button`.
+const twMerge = extendTailwindMerge({
+  extend: { theme: { borderRadius: ['button', 'checkbox'] } },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

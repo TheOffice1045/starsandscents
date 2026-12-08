@@ -77,7 +77,7 @@ export function AdminHeader({ className = "" }: { className?: string }) {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-8 px-3 text-xs bg-white/70 hover:bg-white border border-gray-300 text-gray-700 hover:text-gray-900 rounded-lg"
+                    className="h-8 px-3 text-xs bg-white/70 hover:bg-white border border-gray-300 text-gray-700 hover:text-gray-900 rounded-button"
                     onClick={markAllAsRead}
                   >
                     Mark all read

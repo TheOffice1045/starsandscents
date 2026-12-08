@@ -24,7 +24,7 @@ export default async function ComingSoonPage() {
       />
       <div className="absolute inset-0 bg-white/80" />
 
-      <div className="relative max-w-md w-full aspect-square flex flex-col items-center justify-center text-center bg-white px-6 md:px-10">
+      <div className="relative max-w-md w-full aspect-square flex flex-col items-center justify-center text-center rounded-3xl bg-white px-6 md:px-10">
         <div className="mb-4">
           {logoUrl ? (
             <div className="mx-auto w-56 h-36 md:w-72 md:h-48 relative">

@@ -562,7 +562,7 @@ export default function OrdersPage() {
        <AdminButton
          variant="outline"
          size="sm"
-         className="h-9 px-4 py-2 rounded-md font-normal"
+         className="h-9 px-4 py-2 rounded-button font-normal"
          onClick={handleExportCSV}
        >
          Export
@@ -699,7 +699,7 @@ export default function OrdersPage() {
            <AdminButton
              variant="outline"
              size="sm"
-             className="h-9 px-4 py-2 rounded-md"
+             className="h-9 px-4 py-2 rounded-button"
              onClick={() => setCurrentPage(page => Math.max(1, page - 1))}
              disabled={currentPage === 1}
            >
@@ -708,7 +708,7 @@ export default function OrdersPage() {
            <AdminButton
              variant="outline"
              size="sm"
-             className="h-9 px-4 py-2 rounded-md"
+             className="h-9 px-4 py-2 rounded-button"
              onClick={() => setCurrentPage(page => Math.min(totalPages, page + 1))}
              disabled={currentPage === totalPages}
            >

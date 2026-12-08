@@ -47,7 +47,7 @@ export function ProductSorting({ onSortChange, currentSort }: ProductSortingProp
   return (
     <div className="relative" ref={dropdownRef}>
       <button 
-        className="flex items-center gap-2 text-gray-500 border border-gray-300 px-4 py-2 rounded-md text-xs"
+        className="flex items-center gap-2 text-gray-500 border border-gray-300 px-4 py-2 rounded-button text-xs"
         onClick={() => setIsOpen(!isOpen)}
       >
         {currentSortLabel}

@@ -49,7 +49,7 @@ export function Footer() {
                 placeholder="Enter your email"
                 className="flex-1 rounded-md border-gray-300 text-sm"
               />
-              <button className="bg-[#4A332F] text-white px-4 py-2 rounded-md text-sm">
+              <button className="bg-[#4A332F] text-white px-4 py-2 rounded-button text-sm">
                 Subscribe
               </button>
             </div>

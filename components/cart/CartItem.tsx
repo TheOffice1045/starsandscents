@@ -16,7 +16,7 @@ export function CartItem({ item }: CartItemProps) {
 
   return (
     <div className="flex gap-4 py-4">
-      <div className="relative w-20 h-20 bg-gray-100">
+      <div className="relative w-20 h-20 overflow-hidden rounded-md bg-gray-100">
         <Image
           src={item.image}
           alt={item.name}

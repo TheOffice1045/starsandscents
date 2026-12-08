@@ -123,9 +123,9 @@ export default async function AboutPage() {
             <input 
               type="email" 
               placeholder="Enter your email" 
-              className="flex-grow border border-gray-300 px-4 py-2 text-sm focus:outline-none"
+              className="flex-grow rounded-l-button border border-gray-300 px-4 py-2 text-sm focus:outline-none"
             />
-            <button className="bg-black text-white px-6 py-2 text-xs font-medium">SUBMIT</button>
+            <button className="rounded-r-button bg-black text-white px-6 py-2 text-xs font-medium">SUBMIT</button>
           </div>
         </div>
       </div>

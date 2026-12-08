@@ -217,7 +217,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
     <div className="container mx-auto py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* Product Images with enhanced zoom */}
-        <div className="relative aspect-square bg-gray-100 overflow-hidden group">
+        <div className="relative aspect-square rounded-2xl bg-gray-100 overflow-hidden group">
           {product.images && product.images.length > 0 ? (
             <div 
               className="relative w-full h-full cursor-zoom-in"

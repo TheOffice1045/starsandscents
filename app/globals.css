@@ -23,7 +23,10 @@
     --border: 220 13% 91%;
     --input: 220 13% 91%;
     --ring: 224 71.4% 4.1%;
-    --radius: 0.5rem;
+    /* Corner rounding: the only two values to change. The Tailwind scale
+       in tailwind.config.ts (rounded-sm ... rounded-3xl) derives from --radius. */
+    --radius: 1rem;
+    --radius-button: 9999px;
   }
 }
 

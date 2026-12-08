@@ -5,7 +5,7 @@ export function ProductDetailSkeleton() {
     <div className="container mx-auto py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* Product Image Skeleton */}
-        <div className="relative aspect-square bg-gray-100 overflow-hidden">
+        <div className="relative aspect-square rounded-2xl bg-gray-100 overflow-hidden">
           <Skeleton className="w-full h-full" />
         </div>
         
@@ -66,7 +66,7 @@ export function ProductDetailSkeleton() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {[...Array(4)].map((_, i) => (
             <div key={i} className="space-y-3">
-              <Skeleton className="aspect-square w-full" />
+              <Skeleton className="aspect-square w-full rounded-2xl" />
               <Skeleton className="h-5 w-3/4" />
               <Skeleton className="h-4 w-1/2" />
             </div>

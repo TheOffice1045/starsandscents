@@ -404,7 +404,7 @@ export default function CheckoutPage() {
               {payments?.stripe && (
                 <Button 
                   onClick={handleCheckout} 
-                  className="w-full bg-[#5D4037] hover:bg-[#3E2723] text-white hover:text-[#FFFFFF] py-6 rounded-lg transition-colors duration-200 flex items-center justify-center shadow-md hover:shadow-lg"
+                  className="w-full bg-[#5D4037] hover:bg-[#3E2723] text-white hover:text-[#FFFFFF] py-6 rounded-button transition-colors duration-200 flex items-center justify-center shadow-md hover:shadow-lg"
                   disabled={isLoading}
                 >
                   {isLoading ? (

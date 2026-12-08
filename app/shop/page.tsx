@@ -208,7 +208,7 @@ export default function ShopPage() {
           <div className="flex items-center gap-2">
             <button 
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-1 text-sm font-medium px-4 py-2 rounded-md bg-none text-[#4A332F] hover:bg-none transition-colors"
+              className="flex items-center gap-1 text-sm font-medium px-4 py-2 rounded-button bg-none text-[#4A332F] hover:bg-none transition-colors"
             >
               <Filter className="h-4 w-4" />
               {showFilters ? "Hide Filters" : "Show Filters"}
@@ -216,7 +216,7 @@ export default function ShopPage() {
             <p className="text-sm text-gray-600 font-medium">Showing {products.length} products</p>
           </div>
           <div className="flex items-center gap-4">
-            <button className="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center hover:bg-gray-50 transition-colors">
+            <button className="w-10 h-10 border border-gray-300 rounded-button flex items-center justify-center hover:bg-gray-50 transition-colors">
               <div className="grid grid-cols-2 gap-1">
                 <div className="w-2 h-2 bg-gray-800"></div>
                 <div className="w-2 h-2 bg-gray-800"></div>
@@ -258,7 +258,7 @@ export default function ShopPage() {
                         />
                         <label 
                           htmlFor="collection-all" 
-                          className="w-5 h-5 border border-gray-300 rounded peer-checked:bg-[#4A332F] peer-checked:border-[#4A332F] transition-colors cursor-pointer"
+                          className="w-5 h-5 border border-gray-300 rounded-checkbox peer-checked:bg-[#4A332F] peer-checked:border-[#4A332F] transition-colors cursor-pointer"
                         ></label>
                         <svg 
                           className="absolute w-3 h-3 text-white left-1 top-1 pointer-events-none opacity-0 peer-checked:opacity-100" 
@@ -288,7 +288,7 @@ export default function ShopPage() {
                             />
                             <label 
                               htmlFor={`collection-${collection.id}`} 
-                              className="w-5 h-5 border border-gray-300 rounded peer-checked:bg-[#4A332F] peer-checked:border-[#4A332F] transition-colors cursor-pointer"
+                              className="w-5 h-5 border border-gray-300 rounded-checkbox peer-checked:bg-[#4A332F] peer-checked:border-[#4A332F] transition-colors cursor-pointer"
                             ></label>
                             <svg 
                               className="absolute w-3 h-3 text-white left-1 top-1 pointer-events-none opacity-0 peer-checked:opacity-100" 
@@ -356,7 +356,7 @@ export default function ShopPage() {
                     setSelectedCollections([]);
                     setSelectedPriceRange("all");
                   }}
-                  className="w-full py-2.5 px-4 bg-gray-100 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-200 transition-colors flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 bg-gray-100 text-gray-700 text-sm font-medium rounded-button hover:bg-gray-200 transition-colors flex items-center justify-center gap-2"
                 >
                   Clear All Filters
                 </button>
@@ -390,7 +390,7 @@ export default function ShopPage() {
                     setSelectedCollections([]);
                     setSelectedPriceRange("all");
                   }}
-                  className="mt-4 px-4 py-2 bg-[#4A332F] text-white rounded-md hover:bg-[#3a2824] transition-colors"
+                  className="mt-4 px-4 py-2 bg-[#4A332F] text-white rounded-button hover:bg-[#3a2824] transition-colors"
                 >
                   Clear Filters
                 </button>
